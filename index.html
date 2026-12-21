@@ -188,7 +188,7 @@
 <!-- APP -->
 <header class="top">
   <div class="t"><span data-cat="peach" style="display:inline-block;width:30px"></span>Nico <span>&amp;</span> Vale</div>
-  <div class="pill" id="pill">Paso 1 de 8</div>
+  <div class="pill" id="pill">Paso 1 de 9</div>
 </header>
 <div id="map" aria-label="Mapa del recorrido"></div>
 <div class="peek" data-cat="gray"></div>
@@ -242,25 +242,31 @@ const STEPS = [
     lugar:'Café Entre Cerros', lat:-33.04315, lng:-71.62779,
     reveal:'Primero lo primero: desayuno sin apuro, café rico y algo dulce. El día es largo y es todo nuestro.',
     foto:'fotos/1.jpg' },
-  { time:'10:30', icon:'📸', mode:'pie', route:'l1', dur:'~1 h paseando', dist:'1,3 km',
+  { time:'10:30', icon:'📸', mode:'pie', route:'n1', dur:'~45 min paseando', dist:'900 m',
     hint:'Calles para perdernos un rato',
     trayecto:'Caminamos por <b>Almirante Montt</b> hacia el <b>Cerro Concepción</b>, pasamos junto al <b>Ascensor Reina Victoria</b> y seguimos por las calles de murales hasta un mirador con baranda de fierro… y luego otro.',
     lugar:'Paseos Atkinson y Gervasoni', lat:-33.04123, lng:-71.62656,
     reveal:'Casas de colores, escaleras pintadas y los miradores más lindos del cerro. Sin mapa, sin prisa: es para perdernos de la mano.',
     reto:'Una foto de los dos en una escalera pintada (la más colorida que encontremos).' },
-  { time:'12:00', icon:'🎨', mode:'pie', route:'l2', dur:'~10 min', dist:'300 m',
+  { time:'11:15', icon:'🚪', mode:'pie', route:'n2', dur:'~3 min', dist:'160 m',
+    hint:'Una puerta para una foto',
+    trayecto:'Desde el Gervasoni bajamos unos pasos hasta un pasaje angosto con nombre de apellido: el <b>Pasaje Gálvez</b>. Miren bien los colores.',
+    lugar:'La Puerta Roja', lat:-33.04148, lng:-71.62786,
+    reveal:'La puerta roja más fotografiada de Valparaíso, con flores pintadas alrededor. Nos toca nuestra foto.',
+    reto:'Foto de los dos frente a la puerta roja (una seria y una haciendo caras).' },
+  { time:'11:45', icon:'🎨', mode:'pie', route:'n3', dur:'~5 min', dist:'260 m',
     hint:'Un palacio que guarda un secreto',
-    trayecto:'Desde el Gervasoni seguimos por <b>Templeman</b> y <b>Papudo</b> hasta llegar a un paseo con nombre de país lejano, frente a una casa muy elegante.',
+    trayecto:'Salimos del pasaje y seguimos por <b>Papudo</b> hasta llegar a un paseo con nombre de país lejano, frente a una casa muy elegante.',
     lugar:'Museo Palacio Baburizza', lat:-33.04023, lng:-71.62902,
     reveal:'Un palacio art nouveau de 1916 convertido en museo de Bellas Artes. Afuera, el Paseo Yugoslavo y una de las mejores vistas de la bahía.' },
-  { time:'13:30', icon:'🍷', mode:'pie', route:'l3x', dur:'~5 min', dist:'270 m',
-    hint:'Una mesa con el mar de fondo',
-    trayecto:'Salimos del palacio y caminamos unos pasos por la calle <b>Higuera</b>. Busquen una casona blanca.',
-    lugar:'MarAlegre · Casa Higueras', lat:-33.04067, lng:-71.63064,
-    reveal:'Nuestro almuerzo de aniversario en una terraza mirando el puerto. Brindamos por el primer año.',
-    reto:'Brindis + foto con la bahía detrás. Y cada uno dice su recuerdo favorito del año.',
+  { time:'13:15', icon:'🍽️', mode:'pie', route:'n4', dur:'~6 min', dist:'400 m',
+    hint:'Una mesa para dos, sin apuro',
+    trayecto:'Volvemos caminando hacia el <b>Cerro Alegre</b> y buscamos la calle <b>Urriola</b>, a pasos de donde desayunamos.',
+    lugar:'Café del Pintor', lat:-33.04296, lng:-71.62814,
+    reveal:'Almuerzo casero en una casona del cerro, con menú del día. Brindamos por el primer año.',
+    reto:'Brindis + foto. Y cada uno dice su recuerdo favorito del año.',
     foto:'fotos/2.jpg' },
-  { time:'15:15', icon:'⚓', mode:'pie', route:'l3', dur:'~25 min', dist:'1,5 km',
+  { time:'15:00', icon:'⚓', mode:'pie', route:'n5', dur:'~25 min', dist:'1,7 km',
     hint:'Subir para ver el puerto entero',
     trayecto:'Bajamos al plan en el <b>Ascensor El Peral</b> (uno de los más antiguos), cruzamos la <b>Plaza Sotomayor</b>, caminamos por <b>Serrano</b> hasta la <b>Plaza Aduana</b> y subimos en el <b>Ascensor Artillería</b>.',
     lugar:'Paseo 21 de Mayo', lat:-33.03213, lng:-71.63047,
@@ -310,7 +316,7 @@ function cat(c,flip,heart){
 document.querySelectorAll('[data-cat]').forEach(el=>el.innerHTML=cat(el.dataset.cat,el.dataset.flip,el.dataset.heart));
 const catBox=(em,c='cream')=>`<div class="catbox">${cat(c)}<span class="em">${em}</span></div>`;
 
-const KEY='nv-aniversario-v1';
+const KEY='nv-aniversario-v2';
 let done = Math.min(+localStorage.getItem(KEY)||0, STEPS.length);
 if (new URLSearchParams(location.search).has('reset')) { done=0; localStorage.removeItem(KEY); }
 
@@ -335,7 +341,6 @@ const layer=L.layerGroup().addTo(map);
 function originOf(i){ return i===0?START:STEPS[i-1]; }
 function latlngsFor(i){
   const st=STEPS[i]; let pts=ROUTES[st.route];
-  if(st.route==='l3x'){ pts=[[STEPS[2].lat,STEPS[2].lng],[st.lat,st.lng]]; }
   if(!pts||!pts.length){ const o=originOf(i); pts=[[o.lat,o.lng],[st.lat,st.lng]]; }
   return pts;
 }
@@ -385,7 +390,7 @@ function render(){
         <p class="route-txt">${st.trayecto}</p>
         <div class="meta"><span>⏱ ${st.dur}</span><span>📍 ${st.dist}</span><span>desde ${originOf(i).lugar||originOf(i).name}</span></div>
         <div class="actions">
-          <a class="btn ghost" href="${gmaps(st)}" target="_blank" rel="noopener">Abrir ruta</a>
+          <a class="btn ghost" href="${gmaps(st)}" target="_blank" rel="noopener">Ir con Google Maps</a>
           <button class="btn" data-arrive="${i}">¡Llegamos! ♥</button>
         </div>
       </div>
