@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="lock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,6 +29,8 @@
   #cover{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;overflow:hidden;
     background:linear-gradient(180deg,#fff 0%,var(--cream2) 55%,var(--pink2) 100%);transition:opacity .8s ease, visibility .8s}
   #cover.hide{opacity:0;visibility:hidden}
+  html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
+  #cover{touch-action:none;overscroll-behavior:contain}
   .floaty{position:absolute;font-size:22px;opacity:.55;animation:bob 4s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
   .polaroid{background:#fff;padding:10px 10px 30px;border-radius:12px;box-shadow:0 14px 30px -14px rgba(201,72,103,.5);transform:rotate(-3deg);margin-bottom:10px;position:relative}
@@ -281,7 +283,7 @@ const STEPS = [
     hint:'Murales, luz dorada y algo rico',
     trayecto:'Bajamos caminando por <b>Ferrari</b> y los pasajes del cerro. Miren las paredes.',
     lugar:'Museo a Cielo Abierto', lat:-33.04836, lng:-71.62249,
-    reveal:'Murales gigantes pintados en las casas del cerro, la luz de la tarde y un picoteo liviano antes de volver.' },
+    reveal:'Murales gigantes pintados en las casas del cerro. Desde aquí, ¡somos libres! El bus sale a las 20:30.' },
   { time:'19:30', icon:'💌', mode:'micro', route:'l6', dur:'~20 min', dist:'2,4 km',
     hint:'Una última sorpresa',
     trayecto:'Micro de vuelta al <b>Terminal Rodoviario</b> por <b>Av. Pedro Montt</b>. El bus sale a las <b>20:30</b>, así que vamos con tiempo.',
@@ -327,8 +329,9 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 const cover=document.getElementById('cover');
-if (sessionStorage.getItem('nv-seen')) cover.classList.add('hide');
-document.getElementById('startBtn').onclick=()=>{ cover.classList.add('hide'); sessionStorage.setItem('nv-seen',1); setTimeout(()=>{map.invalidateSize();drawMap(true);},300); };
+function hideCover(){ cover.classList.add('hide'); document.documentElement.classList.remove('lock'); }
+if (sessionStorage.getItem('nv-seen')) hideCover();
+document.getElementById('startBtn').onclick=()=>{ hideCover(); sessionStorage.setItem('nv-seen',1); setTimeout(()=>{map.invalidateSize();drawMap(true);},300); };
 
 /* Mapa */
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-33.044,-71.62],14);
@@ -471,7 +474,7 @@ function burst(n){
 
 render(); drawMap(false);
 setTimeout(()=>drawMap(true),400);
-if(done>=STEPS.length) cover.classList.add('hide');
+if(done>=STEPS.length) hideCover();
 </script>
 </body>
 </html>
