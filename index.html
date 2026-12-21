@@ -236,9 +236,9 @@ const START = {lat:-33.04664, lng:-71.60633, name:'Terminal Rodoviario'};
 
 // Cada paso = el trayecto HACIA un lugar. "hint" es lo único que se ve antes de llegar.
 const STEPS = [
-  { time:'09:00', icon:'☕', mode:'taxi', route:'l0', dur:'~10 min', dist:'2,8 km',
+  { time:'09:00', icon:'☕', mode:'micro', route:'l0', dur:'~20 min', dist:'2,8 km',
     hint:'Algo calentito para empezar',
-    trayecto:'Bajamos del bus y salimos por <b>Av. Pedro Montt</b>. Tomamos un <b>taxi o Uber</b> hacia el <b>Cerro Alegre</b>: el auto sube por la calle <b>Almirante Montt</b> y nos deja casi en la puerta.',
+    trayecto:'Bajamos del bus y salimos a <b>Av. Pedro Montt</b>. Tomamos una <b>micro</b> hacia el <b>Cerro Alegre</b> (Google Maps nos dice cuál) y caminamos el último tramo por <b>Almirante Montt</b>.',
     lugar:'Café Entre Cerros', lat:-33.04315, lng:-71.62779,
     reveal:'Primero lo primero: desayuno sin apuro, café rico y algo dulce. El día es largo y es todo nuestro.',
     foto:'fotos/1.jpg' },
@@ -271,9 +271,9 @@ const STEPS = [
     lugar:'Paseo 21 de Mayo', lat:-33.03213, lng:-71.63047,
     reveal:'El mirador del puerto: barcos, grúas, cerros de colores y el mar entero frente a nosotros.',
     reto:'Foto de los dos con los barcos de fondo.' },
-  { time:'16:30', icon:'🏠', mode:'taxi', route:'l4', dur:'~12 min', dist:'4,5 km',
+  { time:'16:30', icon:'🏠', mode:'micro', route:'l4', dur:'~25 min', dist:'4,5 km',
     hint:'Una casa que mira el mar desde arriba',
-    trayecto:'Tomamos un <b>taxi o Uber</b> hacia el <b>Cerro Bellavista</b>, calle <b>Ferrari 692</b>. Atravesamos el plan y subimos.',
+    trayecto:'Tomamos una <b>micro</b> hacia el <b>Cerro Bellavista</b>, calle <b>Ferrari 692</b>. Atravesamos el plan y subimos.',
     lugar:'La Sebastiana', lat:-33.05378, lng:-71.62265,
     reveal:'La casa de Pablo Neruda en Valparaíso: cinco pisos, objetos curiosos y ventanas al mar. El poeta del amor nos recibe en nuestro aniversario.',
     foto:'fotos/3.jpg' },
@@ -282,9 +282,9 @@ const STEPS = [
     trayecto:'Bajamos caminando por <b>Ferrari</b> y los pasajes del cerro. Miren las paredes.',
     lugar:'Museo a Cielo Abierto', lat:-33.04836, lng:-71.62249,
     reveal:'Murales gigantes pintados en las casas del cerro, la luz de la tarde y un picoteo liviano antes de volver.' },
-  { time:'19:45', icon:'💌', mode:'taxi', route:'l6', dur:'~10 min', dist:'2,4 km',
+  { time:'19:30', icon:'💌', mode:'micro', route:'l6', dur:'~20 min', dist:'2,4 km',
     hint:'Una última sorpresa',
-    trayecto:'Taxi o Uber de vuelta al <b>Terminal Rodoviario</b>. El bus sale a las <b>20:30</b>, así que llegamos con calma.',
+    trayecto:'Micro de vuelta al <b>Terminal Rodoviario</b> por <b>Av. Pedro Montt</b>. El bus sale a las <b>20:30</b>, así que vamos con tiempo.',
     lugar:'Terminal Rodoviario', lat:-33.04664, lng:-71.60633,
     reveal:'', final:true }
 ];
@@ -372,7 +372,7 @@ function drawMap(fit){
 
 /* Lista */
 const $steps=document.getElementById('steps');
-function gmaps(st){ return `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}&travelmode=${st.mode==='pie'?'walking':'driving'}`; }
+function gmaps(st){ return `https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lng}&travelmode=${st.mode==='pie'?'walking':'transit'}`; }
 function render(){
   const total=STEPS.length;
   document.getElementById('bar').style.width=(done/total*100)+'%';
@@ -385,7 +385,7 @@ function render(){
       return `<li class="step current" id="s${i}"><div class="dot">${st.icon}</div><div>
       <div class="time">AHORA · ${st.time}</div><h3>${st.hint}</h3>
       <div class="card">
-        <div class="lbl">${st.mode==='pie'?'🚶 A pie':'🚕 En taxi'} · el trayecto</div>
+        <div class="lbl">${st.mode==='pie'?'🚶 A pie':'🚌 En micro'} · el trayecto</div>
         <p class="route-txt">${st.trayecto}</p>
         <div class="meta"><span>⏱ ${st.dur}</span><span>📍 ${st.dist}</span><span>desde ${originOf(i).lugar||originOf(i).name}</span></div>
         <div class="actions">
