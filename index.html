@@ -154,7 +154,9 @@
   #final .wrap{max-width:460px;margin:0 auto}
   #final .cats{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:6px 0 4px}
   #final .cats svg{width:92px}
-  #final .cats .h{font-size:28px;color:var(--berry);animation:beat 1.4s ease-in-out infinite;margin-bottom:34px}
+  #final .cats figure{margin:0}
+  #final .cats figcaption{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;color:var(--berry);margin-top:2px}
+  #final .cats .h{font-size:28px;color:var(--berry);animation:beat 1.4s ease-in-out infinite;margin-bottom:52px}
   @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
   #final img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 88%;border-radius:12px;margin:18px 0 22px;border:10px solid #fff;border-bottom-width:34px;box-shadow:0 14px 30px -14px rgba(201,72,103,.5);transform:rotate(-2deg)}
   #final h2{font-family:"Fredoka",sans-serif;font-size:36px;color:var(--berry);font-weight:700;line-height:1.08}
@@ -179,7 +181,7 @@
   <span class="floaty" style="left:12%;bottom:14%;animation-delay:-2s">🐾</span>
   <span class="floaty" style="right:12%;bottom:20%;animation-delay:-3s">✨</span>
   <div class="polaroid" id="polaroid"><img src="fotos/portada.jpg" alt="Nicolás y Valentina" onerror="document.getElementById('polaroid').remove()"></div>
-  <div class="hero-cat" data-cat="cream" data-heart="1"></div>
+  <div class="hero-cat" data-cat="cream" data-heart="1" title="Mona"></div>
   <div class="kicker">26 · diciembre · 2026</div>
   <h1 class="round">Nicolás <span>&amp;</span> Valentina</h1>
   <p class="lead"><b>Un año juntos.</b> Hoy celebramos en Valparaíso. Sabes dónde estamos, pero no lo que viene: se irá revelando paso a paso.</p>
@@ -193,7 +195,7 @@
   <div class="pill" id="pill">Paso 1 de 9</div>
 </header>
 <div id="map" aria-label="Mapa del recorrido"></div>
-<div class="peek" data-cat="gray"></div>
+<div class="peek" data-cat="gray" title="Yunito"></div>
 <main>
   <div class="paws"><i></i><i></i></div>
   <h2 class="sec">Nuestro recorrido</h2>
@@ -208,7 +210,7 @@
 
 <!-- FINAL -->
 <section id="final"><div class="wrap">
-  <div class="cats"><span data-cat="cream"></span><span class="h">♥</span><span data-cat="gray" data-flip="1"></span></div>
+  <div class="cats"><figure><span data-cat="cream" title="Mona"></span><figcaption>Mona</figcaption></figure><span class="h">♥</span><figure><span data-cat="gray" data-flip="1" title="Yunito"></span><figcaption>Yunito</figcaption></figure></div>
   <div class="kicker">26 · 12 · 2026 · Valparaíso</div>
   <h2 style="margin-top:8px">Feliz primer año, mi amor</h2>
   <img src="fotos/final.jpg" alt="Nosotros" onerror="this.remove()">
@@ -315,7 +317,7 @@ function cat(c,flip,heart){
   </g></svg>`;
 }
 document.querySelectorAll('[data-cat]').forEach(el=>el.innerHTML=cat(el.dataset.cat,el.dataset.flip,el.dataset.heart));
-const catBox=(em,c='cream')=>`<div class="catbox">${cat(c)}<span class="em">${em}</span></div>`;
+const catBox=(em,c='cream')=>`<div class="catbox" title="${c==='gray'?'Yunito':c==='cream'?'Mona':''}">${cat(c)}<span class="em">${em}</span></div>`;
 
 const KEY='nv-aniversario-v2';
 let done = Math.min(+localStorage.getItem(KEY)||0, STEPS.length);
