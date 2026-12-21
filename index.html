@@ -254,7 +254,7 @@ function tick(){
 tick(); setInterval(tick,1000);
 const cover=document.getElementById('cover');
 if (sessionStorage.getItem('nv-seen')) cover.classList.add('hide');
-document.getElementById('startBtn').onclick=()=>{ cover.classList.add('hide'); sessionStorage.setItem('nv-seen',1); setTimeout(()=>map.invalidateSize(),300); };
+document.getElementById('startBtn').onclick=()=>{ cover.classList.add('hide'); sessionStorage.setItem('nv-seen',1); setTimeout(()=>{map.invalidateSize();drawMap(true);},300); };
 
 /* Mapa */
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([-33.044,-71.62],14);
