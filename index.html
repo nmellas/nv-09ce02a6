@@ -261,10 +261,9 @@ const STEPS = [
     reveal:'Un palacio art nouveau de 1916 convertido en museo de Bellas Artes. Afuera, el Paseo Yugoslavo y una de las mejores vistas de la bahía.' },
   { time:'13:15', icon:'🍽️', mode:'pie', route:'n4', dur:'~6 min', dist:'400 m',
     hint:'Una mesa para dos, sin apuro',
-    trayecto:'Volvemos caminando hacia el <b>Cerro Alegre</b> y buscamos la calle <b>Urriola</b>, a pasos de donde desayunamos.',
-    lugar:'Café del Pintor', lat:-33.04296, lng:-71.62814,
-    reveal:'Almuerzo casero en una casona del cerro, con menú del día. Brindamos por el primer año.',
-    reto:'Brindis + foto. Y cada uno dice su recuerdo favorito del año.',
+    trayecto:'Volvemos caminando hacia el <b>Cerro Alegre</b>, por donde desayunamos, y elegimos un lugar rico para almorzar.',
+    lugar:'Almuerzo juntitos', lat:-33.04296, lng:-71.62814,
+    reveal:'Hora de recargar energías: almuerzo juntitos, sin apuro.',
     foto:'fotos/2.jpg' },
   { time:'15:00', icon:'⚓', mode:'pie', route:'n5', dur:'~25 min', dist:'1,7 km',
     hint:'Subir para ver el puerto entero',
@@ -431,7 +430,7 @@ function arrive(i){
     ${st.reto?`<div class="reto">📷 <b>Reto:</b> ${st.reto}</div>`:''}
     ${st.foto?`<img class="mini-photo" src="${st.foto}" alt="" onerror="this.remove()">`:''}
     ${nxt?`<div class="teaser" style="text-align:left">Lo que viene a las ${nxt.time}: <b>${nxt.icon} ${nxt.hint}</b></div>`:''}
-    <div class="actions"><button class="btn" id="ok">Disfrutar ♥</button></div>`);
+    <div class="actions"><button class="btn" id="ok">Yupi ♥</button></div>`);
   sheet.querySelector('#ok').onclick=closeSheet;
   render(); drawMap(true);
 }
